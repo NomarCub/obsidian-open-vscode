@@ -29,9 +29,6 @@ export default defineConfig([
             "@typescript-eslint/no-non-null-assertion": "off",
             // TODO(#34): re-enable
             "eslint-comments/no-restricted-disable": "off",
-            "eslint-comments/require-description": "off",
-            "obsidianmd/prefer-create-el": "off",
-            "obsidianmd/prefer-window-timers": "off",
         },
     },
 ]);

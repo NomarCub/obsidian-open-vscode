@@ -126,7 +126,7 @@ function openVSCodeExec({ app, manifest }: ObsidianContext, executeTemplate: str
         const templateEl = modal.contentEl.createEl("pre");
         templateEl.style.whiteSpace = "pre-wrap";
         templateEl.style.overflowWrap = "anywhere";
-        /* eslint-enable obsidianmd/no-static-styles-assignment */
+        /* eslint-enable obsidianmd/no-static-styles-assignment -- re-enabling */
         templateEl.createEl("code", { text: executeTemplate });
 
         modal
@@ -168,7 +168,7 @@ function openVSCodeUrl(url: string, vaultUrl?: string): void {
 
         // 2. open the file after a timeout to allow time for the workspace to be activated
         // anecdotally, 200ms seems to be the min required for the workspace to activate
-        setTimeout(() => window.open(url), 200);
+        window.setTimeout(() => window.open(url), 200);
     } else {
         window.open(url);
     }
