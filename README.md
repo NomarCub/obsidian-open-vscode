@@ -1,11 +1,13 @@
 # Open vault in VS Code
 
-This plugin for [Obsidian](https://obsidian.md/) makes a ribbon button, a file explorer context menu and two commands to open your vault as a Visual Studio Code workspace:
+This plugin for [Obsidian](https://obsidian.md/) makes a ribbon button, a command, and a file explorer context menu to open your vault, files or folders in Visual Studio Code.
 
-- `open-vscode`: Uses `child_process` to launch VS Code with the `code` command. Currently, this is the command bound to the ribbon button.
-- `open-vscode-via-url`: Open VS Code using a `vscode://` URL
+It has to methods to achieve this:
 
-It's functionality is probably made redundant now using the [Shell commands](https://github.com/Taitava/obsidian-shellcommands) and [Customizable Sidebar](https://github.com/phibr0/obsidian-customizable-sidebar) (or [Buttons](https://github.com/shabegom/buttons)) plugins, but it'll be maintained for the foreseeable future.
+- Exec method (default): launches VS Code with the `code` command with Node.js's `exec()` `child_process` functionality.
+- URL method: opens VS Code using a `vscode://` URL
+
+It's functionality might also be achievable using other plugins like [Shell commands](https://github.com/Taitava/obsidian-shellcommands) + [Commander](https://github.com/jsmorabito/obsidian-commander), [Buttons](https://github.com/shabegom/buttons), [Meta Bind](https://github.com/mProjectsCode/obsidian-meta-bind-plugin).
 
 You can use VS Code for various purposes with your vault, such as for git version control, markdown formatting with [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode), linting with [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint), [mass formatting files](https://marketplace.visualstudio.com/items?itemName=jbockle.jbockle-format-files) and more.
 
@@ -25,7 +27,9 @@ You can also use it as a command and assign hotkeys to it. You can disable the r
 
 ## Prerequisites
 
-For the default method of opening VS Code, you need to be able to launch VS Code from the command line.
+### Exec method
+
+You need to be able to launch VS Code from the command line.
 
 - Either the `code` command needs to be on your path. Most VS Code installers handle this.
   - Special steps needed for macOS: [Visual Studio Code on macOS > Launch from the command line](https://code.visualstudio.com/docs/setup/mac#_launch-vs-code-from-the-command-line)
@@ -34,41 +38,36 @@ For the default method of opening VS Code, you need to be able to launch VS Code
   - If you installed VS Code via Homebrew it will be `/opt/homebrew/bin`.
 - Some package managers, like [Flatpak](https://github.com/NomarCub/obsidian-open-vscode/issues/11) limit what Obsidian can do. You'll have to make sure Obsidian can access VS Code and has the capability to spawn a child process.
 - [See other workarounds and discussion](https://github.com/NomarCub/obsidian-open-vscode/issues/3)
+- See also VS Code's [core command line options](https://code.visualstudio.com/docs/configure/command-line#_core-cli-options).
 
-For the alternative `open-vscode-via-url` method, your system needs to have already registered VS Code for the `vscode://` URI scheme. This is done automatically for normal installs by VS Code.
+### URL method
+
+Your system needs to have already registered VS Code for the `vscode://` URI scheme. This is done automatically for normal installs by VS Code.
+
+The first time you use the URL method for opening, VS Code displays a confirmation dialog for security reasons (that you just can hit enter on).
+
+See more in VS Code's docs: [Opening VS Code with URLs](https://code.visualstudio.com/docs/configure/command-line#_opening-vs-code-with-urls).
 
 ## Settings
 
-- **Display Ribbon Icon**
-- **Ribbon opens via `code`** (can alteratively open via URL method)
+- **Display ribbon icon** (enable / disable)
+- **Open method**: Choose how to open VS Code: Execute command / URL
+- **Display "Open in VS Code" option for files/folders**: Toggle this off to hide the "Open in VS Code" option when right-clicking a file/folder.
+- **Open vault first**: Open the vault before opening the selected file or folder (for the URL method only).
 
-### Template for executing the `code` command
+### Templates
 
-You can template the command opening VS Code however you like with its [provided command line arguments](https://code.visualstudio.com/docs/configure/command-line#_core-cli-options). This way you can technically launch any command you set, so take caution. Potential use cases include opening workspaces with `.code-workspace` files (e.g. for Dendron), opening specific files, folders, etc.
+You can modify what command or URL to use for the Obsidian command and ribbon (global), or for files and folders.  
+You can use the following variables: `{{vaultpath}}` (absolute), `{{filepath}}` (relative), `{{folderpath}}` (relative), `{{line}}` and `{{ch}}`.  
 
-You can use the following variables: `{{vaultpath}}` (absolute), `{{filepath}}` (relative), `{{folderpath}}` (relative), `{{line}}` and `{{ch}}`.
-The default template is `code "{{vaultpath}}" "{{vaultpath}}/{{filepath}}"`, which opens the current file (if there is one) in the workspace that is the vault's root folder. This gets expanded to be executed in your shell as `code "C:\Users\YourUser\Documents\vault" "C:\Users\YourUser\Documents\vault/Note.md"`, for example.
-
+See the default templates in the plugin's settings.  
+**Template example**: The default global exec template is `code "{{vaultpath}}" "{{vaultpath}}/{{filepath}}"`, which opens the current file (if there is one) in the workspace that is the vault's root folder. This gets expanded to be executed in your shell as `code "C:\Users\YourUser\Documents\vault" "C:\Users\YourUser\Documents\vault/Note.md"`.  
 If you want to jump to the line (and character), you can use `code -g "{{vaultpath}}" "{{vaultpath}}/{{filepath}}:{{line}}:{{ch}}`.  
 See also: [VS Code CLI - Opening Files and Folders](https://code.visualstudio.com/docs/configure/command-line#_opening-files-and-folders).
 
-### Settings for `open-vscode-via-url`
+You can modify both the exec and URL templates any way you choose, which can enable stuff like using VS Code Insiders, VSCodium, or other VS Code variants.
 
-On some systems, this may be faster than using the `child_process` approach.  
-See: [Opening VS Code with URLs](https://code.visualstudio.com/docs/configure/command-line#_opening-vs-code-with-urls).  
-The first time you use the URL method for opening, VS Code displays a confirmation dialog (that you just can hit enter on) for security reasons.
-
-- **Open current file**
-
-  Open the current file rather than the root of the Obsidian vault.
-
-- **Path to VS Code Workspace**
-
-  Defaults to the `{{vaultpath}}` template variable. You can set this to an absolute path to a ".code-workspace" file if you prefer to use a [multi-root workspace](https://code.visualstudio.com/docs/editing/workspaces/workspaces#_multi-root-workspaces).
-
-- **URL protocol**
-
-  You can override the default `vscode://` to VS Code Insiders, VSCodium or other VS Code variants' protocol string.
+You can replace "{{vaultpath}}" with an absolute path to a ".code-workspace" file if you prefer to use a [multi-root workspace](https://code.visualstudio.com/docs/editing/workspaces/workspaces#_multi-root-workspaces).  
 
 ## Installation
 
@@ -98,7 +97,7 @@ LLM usage for contributions is allowed, but disclosure is mandatory. Using LLMs 
 ## Credits
 
 Original plugin by [NomarCub](https://github.com/NomarCub).  
-If you like this plugin you can sponsor me here on GitHub: [![Sponsor NomarCub](https://img.shields.io/static/v1?label=Sponsor%20NomarCub&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/NomarCub), on Ko-fi here: <a href='https://ko-fi.com/nomarcub' target='_blank'><img height='35' src='https://az743702.vo.msecnd.net/cdn/kofi3.png?v=0' alt='Buy Me a Coffee at ko-fi.com' /></a>, or on PayPal here: [![Paypal](https://img.shields.io/badge/paypal-nomarcub-yellow?style=social&logo=paypal)](https://paypal.me/nomarcub).
+If you like this plugin you can sponsor me here on GitHub: [![Sponsor NomarCub](https://img.shields.io/static/v1?label=Sponsor%20NomarCub&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/NomarCub), on Ko-fi here: <https://ko-fi.com/nomarcub>, or on PayPal here: [![Paypal](https://img.shields.io/badge/paypal-nomarcub-yellow?style=social&logo=paypal)](https://paypal.me/nomarcub).
 
 - [Toggle ribbon setting](https://github.com/NomarCub/obsidian-open-vscode/pull/1) by [Ozan Tellioglu](https://github.com/ozntel).
 - [UseURL: open file in workspace](https://github.com/NomarCub/obsidian-open-vscode/pull/5) [feature](https://github.com/NomarCub/obsidian-open-vscode/pull/7) and restructure by [Tim Osborn](https://github.com/ptim).

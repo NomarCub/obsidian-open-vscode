@@ -70,7 +70,7 @@ export class OpenVSCodeSettingsTab extends PluginSettingTab {
                     type: "dropdown",
                     key: "openMethod",
                     defaultValue: DEFAULT_SETTINGS.openMethod,
-                    options: { exec: "Shell command", url: "URL" },
+                    options: { exec: "Execute command", url: "URL" },
                 },
             },
             {
@@ -104,11 +104,11 @@ export class OpenVSCodeSettingsTab extends PluginSettingTab {
             /// 2. Exec settings
             {
                 type: "group",
-                heading: "Shell command settings",
+                heading: "Execute command settings",
                 items: [
                     {
                         // name is necessary to keep the description-only row visible without a render callback
-                        name: "Shell command help",
+                        name: "Execute command help",
                         desc: createFragment((fragment) => {
                             fragment.createEl("p", { text: "See VS Code's core CLI options: " }).append(
                                 createEl("a", {

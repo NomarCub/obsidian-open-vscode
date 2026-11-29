@@ -130,7 +130,7 @@ function openVSCodeExec({ app, manifest }: ObsidianContext, executeTemplate: str
         templateEl.createEl("code", { text: executeTemplate });
 
         modal
-            .setTitle("Allow shell command?")
+            .setTitle("Allow executing this command?")
             .addCancelButton()
             .addButton((button) =>
                 button
