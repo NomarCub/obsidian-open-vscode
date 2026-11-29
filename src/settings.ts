@@ -86,10 +86,13 @@ export class OpenVSCodeSettingsTab extends PluginSettingTab {
                 name: "Templates",
                 desc: createFragment((fragment) => {
                     fragment.createEl("p", {
+                        text: "You can modify what command or URL to use for the Obsidian command and ribbon (global), or for files and folders.",
+                    });
+                    fragment.createEl("p", {
                         text: "You can use the following variables: '{{vaultpath}}' (absolute), '{{filepath}}' (relative), '{{folderpath}}' (relative), '{{line}}' and '{{ch}}'.",
                     });
                     const paragraph = fragment.createEl("p", {
-                        text: 'In a vault template, you can replace "{{vaultpath}}" with an absolute path to a ".code-workspace" file if you prefer to use a multi-root workspace ',
+                        text: 'You can replace "{{vaultpath}}" with an absolute path to a ".code-workspace" file if you prefer to use a multi-root workspace ',
                     });
                     paragraph.createEl("a", {
                         text: "(link)",
