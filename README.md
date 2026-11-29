@@ -53,7 +53,7 @@ See more in VS Code's docs: [Opening VS Code with URLs](https://code.visualstudi
 - **Display ribbon icon** (enable / disable)
 - **Open method**: Choose how to open VS Code: Execute command / URL
 - **Display "Open in VS Code" option for files/folders**: Toggle this off to hide the "Open in VS Code" option when right-clicking a file/folder.
-- **Open vault first**: Open the vault before opening the selected file or folder (for the URL method only).
+- **Open vault first**: Open the vault before opening the selected file (for the URL method only).
 
 ### Templates
 

@@ -184,7 +184,7 @@ export class OpenVSCodeSettingsTab extends PluginSettingTab {
                     // settings
                     {
                         name: "Open vault first",
-                        desc: "Open the vault before opening the selected file or folder.",
+                        desc: "Open the vault before opening the selected file.",
                         control: {
                             type: "toggle",
                             key: "openFile",
