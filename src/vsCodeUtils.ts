@@ -117,8 +117,6 @@ function openVSCodeExec({ app, manifest }: ObsidianContext, executeTemplate: str
             text: `The ${manifest.name} plugin will run the following command. Allow this command template for this vault on this computer.`,
         });
         const commandEl = modal.contentEl.createEl("pre");
-        /* eslint-disable obsidianmd/no-static-styles-assignment --
-            the current total 4 style lines here are better for maintainability than a separate CSS file */
         commandEl.style.whiteSpace = "pre-wrap";
         commandEl.style.overflowWrap = "anywhere";
         commandEl.createEl("code", { text: command });
@@ -126,7 +124,6 @@ function openVSCodeExec({ app, manifest }: ObsidianContext, executeTemplate: str
         const templateEl = modal.contentEl.createEl("pre");
         templateEl.style.whiteSpace = "pre-wrap";
         templateEl.style.overflowWrap = "anywhere";
-        /* eslint-enable obsidianmd/no-static-styles-assignment -- re-enabling */
         templateEl.createEl("code", { text: executeTemplate });
 
         modal

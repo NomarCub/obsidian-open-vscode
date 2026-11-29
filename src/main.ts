@@ -32,7 +32,6 @@ export default class OpenVSCode extends Plugin {
         this.addSettingTab(new OpenVSCodeSettingsTab(this.app, this));
 
         this.addCommand({
-            // eslint-disable-next-line obsidianmd/commands/no-plugin-id-in-command-id -- see https://github.com/NomarCub/obsidian-open-vscode/issues/34
             id: "open-vscode",
             name: "Open vault with Visual Studio Code",
             callback: () => {
