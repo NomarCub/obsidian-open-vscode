@@ -21,7 +21,7 @@
     "version": "node version-bump.mts"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@eslint/js": "^9.39.5",
     "@types/node": "^24.13.3",
     "esbuild": "^0.28.2",
