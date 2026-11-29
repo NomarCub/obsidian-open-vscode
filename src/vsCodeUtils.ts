@@ -34,7 +34,7 @@ export function openVSCode(
     const openTarget =
         target ??
         (!file || (file instanceof TFolder && file.isRoot())
-            ? "Vault"
+            ? "Global"
             : file instanceof TFolder
               ? "Folder"
               : "File");
@@ -78,7 +78,7 @@ export function openVSCode(
                 // when openFile is set, the only thing that makes sense is to open the vault, then the file
                 openVSCodeUrl(
                     renderTemplate(settings.urlFileTemplate.trim() || DEFAULT_SETTINGS.urlFileTemplate),
-                    renderTemplate(settings.urlVaultTemplate.trim() || DEFAULT_SETTINGS.urlVaultTemplate),
+                    renderTemplate(settings.urlGlobalTemplate.trim() || DEFAULT_SETTINGS.urlGlobalTemplate),
                 );
             }
         }

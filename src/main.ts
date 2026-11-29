@@ -36,7 +36,7 @@ export default class OpenVSCode extends Plugin {
             id: "open-vscode",
             name: "Open vault with Visual Studio Code",
             callback: () => {
-                openVSCode(this, { target: "Vault" });
+                openVSCode(this, { target: "Global" });
             },
         });
 
@@ -60,7 +60,7 @@ export default class OpenVSCode extends Plugin {
             savedSettings ?? {};
         const legacyExec = executeTemplate?.trim()
             ? {
-                  execVaultTemplate: executeTemplate,
+                  execGlobalTemplate: executeTemplate,
                   execFolderTemplate: executeTemplate,
                   execFileTemplate: executeTemplate,
               }
@@ -69,7 +69,7 @@ export default class OpenVSCode extends Plugin {
         const legacyUrl =
             urlProtocol?.trim() || workspacePath?.trim()
                 ? {
-                      urlVaultTemplate: `${urlPrefix}${(workspacePath ?? "").trim() || "{{vaultpath}}"}`,
+                      urlGlobalTemplate: `${urlPrefix}${(workspacePath ?? "").trim() || "{{vaultpath}}"}`,
                       urlFolderTemplate: `${urlPrefix}{{vaultpath}}/{{folderpath}}`,
                       urlFileTemplate: `${urlPrefix}{{vaultpath}}/{{filepath}}:{{line}}:{{ch}}`,
                   }
@@ -91,7 +91,7 @@ export default class OpenVSCode extends Plugin {
         this.ribbonIcon?.remove();
         if (this.settings.ribbonIcon) {
             this.ribbonIcon = this.addRibbonIcon(OpenVSCode.iconId, "VS Code", () => {
-                openVSCode(this, { target: "Vault" });
+                openVSCode(this, { target: "Global" });
             });
         }
     }

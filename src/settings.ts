@@ -2,17 +2,17 @@ import { type App, PluginSettingTab, type SettingDefinitionItem } from "obsidian
 import type OpenVSCode from "./main.ts";
 
 export type OpenMethod = "exec" | "url";
-export type OpenTarget = "Vault" | "Folder" | "File";
+export type OpenTarget = "Global" | "Folder" | "File";
 
 export interface OpenVSCodeSettings {
     ribbonIcon: boolean;
     openMethod: OpenMethod;
     showFileContextMenuItem: boolean;
     openFile: boolean;
-    execVaultTemplate: string;
+    execGlobalTemplate: string;
     execFolderTemplate: string;
     execFileTemplate: string;
-    urlVaultTemplate: string;
+    urlGlobalTemplate: string;
     urlFolderTemplate: string;
     urlFileTemplate: string;
 }
@@ -22,10 +22,10 @@ export const DEFAULT_SETTINGS: OpenVSCodeSettings = {
     openMethod: "exec",
     showFileContextMenuItem: true,
     openFile: false,
-    execVaultTemplate: 'code "{{vaultpath}}" "{{vaultpath}}/{{filepath}}"',
+    execGlobalTemplate: 'code "{{vaultpath}}" "{{vaultpath}}/{{filepath}}"',
     execFolderTemplate: 'code "{{vaultpath}}/{{folderpath}}"',
     execFileTemplate: 'code "{{vaultpath}}" --goto "{{vaultpath}}/{{filepath}}:{{line}}:{{ch}}"',
-    urlVaultTemplate: "vscode://file/{{vaultpath}}",
+    urlGlobalTemplate: "vscode://file/{{vaultpath}}",
     urlFolderTemplate: "vscode://file/{{vaultpath}}/{{folderpath}}",
     urlFileTemplate: "vscode://file/{{vaultpath}}/{{filepath}}:{{line}}:{{ch}}",
 };
@@ -127,13 +127,13 @@ export class OpenVSCodeSettingsTab extends PluginSettingTab {
                         }),
                     },
                     {
-                        name: "Vault command template",
-                        desc: `Default: ${DEFAULT_SETTINGS.execVaultTemplate}`,
+                        name: "Global command template",
+                        desc: `Default: ${DEFAULT_SETTINGS.execGlobalTemplate}`,
                         control: {
                             type: "text",
-                            key: "execVaultTemplate",
-                            placeholder: DEFAULT_SETTINGS.execVaultTemplate,
-                            defaultValue: DEFAULT_SETTINGS.execVaultTemplate,
+                            key: "execGlobalTemplate",
+                            placeholder: DEFAULT_SETTINGS.execGlobalTemplate,
+                            defaultValue: DEFAULT_SETTINGS.execGlobalTemplate,
                             validate: (value: string) => this.validateInput(value, "Template"),
                         },
                     },
@@ -188,13 +188,13 @@ export class OpenVSCodeSettingsTab extends PluginSettingTab {
                         },
                     },
                     {
-                        name: "Vault URL template",
-                        desc: `Default: ${DEFAULT_SETTINGS.urlVaultTemplate}`,
+                        name: "Global URL template",
+                        desc: `Default: ${DEFAULT_SETTINGS.urlGlobalTemplate}`,
                         control: {
                             type: "text",
-                            key: "urlVaultTemplate",
-                            placeholder: DEFAULT_SETTINGS.urlVaultTemplate,
-                            defaultValue: DEFAULT_SETTINGS.urlVaultTemplate,
+                            key: "urlGlobalTemplate",
+                            placeholder: DEFAULT_SETTINGS.urlGlobalTemplate,
+                            defaultValue: DEFAULT_SETTINGS.urlGlobalTemplate,
                             validate: (value: string) => this.validateInput(value, "Template"),
                         },
                     },
