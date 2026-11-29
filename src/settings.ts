@@ -117,13 +117,17 @@ export class OpenVSCodeSettingsTab extends PluginSettingTab {
                                 }),
                                 ".",
                             );
-                            fragment.createEl("p", { text: "For common issues, see the relevant part of the readme " }).append(
-                                createEl("a", {
-                                    text: "(plugin help link)",
-                                    href: "https://github.com/NomarCub/obsidian-open-vscode#prerequisites",
-                                }),
-                                ".",
-                            );
+                            fragment
+                                .createEl("p", {
+                                    text: "For common issues, see the relevant part of the readme ",
+                                })
+                                .append(
+                                    createEl("a", {
+                                        text: "(plugin help link)",
+                                        href: "https://github.com/NomarCub/obsidian-open-vscode#prerequisites",
+                                    }),
+                                    ".",
+                                );
                         }),
                     },
                     {

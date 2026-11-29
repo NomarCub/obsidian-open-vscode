@@ -58,7 +58,7 @@ See more in VS Code's docs: [Opening VS Code with URLs](https://code.visualstudi
 ### Templates
 
 You can modify what command or URL to use for the Obsidian command and ribbon (global), or for files and folders.  
-You can use the following variables: `{{vaultpath}}` (absolute), `{{filepath}}` (relative), `{{folderpath}}` (relative), `{{line}}` and `{{ch}}`.  
+You can use the following variables: `{{vaultpath}}` (absolute), `{{filepath}}` (relative), `{{folderpath}}` (relative), `{{line}}` and `{{ch}}`.
 
 See the default templates in the plugin's settings.  
 **Template example**: The default global exec template is `code "{{vaultpath}}" "{{vaultpath}}/{{filepath}}"`, which opens the current file (if there is one) in the workspace that is the vault's root folder. This gets expanded to be executed in your shell as `code "C:\Users\YourUser\Documents\vault" "C:\Users\YourUser\Documents\vault/Note.md"`.  
@@ -67,7 +67,7 @@ See also: [VS Code CLI - Opening Files and Folders](https://code.visualstudio.co
 
 You can modify both the exec and URL templates any way you choose, which can enable stuff like using VS Code Insiders, VSCodium, or other VS Code variants.
 
-You can replace "{{vaultpath}}" with an absolute path to a ".code-workspace" file if you prefer to use a [multi-root workspace](https://code.visualstudio.com/docs/editing/workspaces/workspaces#_multi-root-workspaces).  
+You can replace "{{vaultpath}}" with an absolute path to a ".code-workspace" file if you prefer to use a [multi-root workspace](https://code.visualstudio.com/docs/editing/workspaces/workspaces#_multi-root-workspaces).
 
 ## Installation
 
@@ -84,7 +84,7 @@ You can also install the plugin manually by copying a release to your `.obsidian
 
 ## Development
 
-This plugin follows the structure of the [Obsidian Sample Plugin](https://github.com/obsidianmd/obsidian-sample-plugin), see further details there.  
+This plugin follows the structure of the [Obsidian Sample Plugin](https://github.com/obsidianmd/obsidian-sample-plugin), see further details there.
 
 ### Contributing
 
