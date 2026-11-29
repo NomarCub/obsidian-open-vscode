@@ -117,8 +117,8 @@ function openVSCodeExec({ app, manifest }: ObsidianContext, executeTemplate: str
             text: `The ${manifest.name} plugin will run the following command. Allow this command template for this vault on this computer.`,
         });
         const commandEl = modal.contentEl.createEl("pre");
-        /* eslint-disable obsidianmd/no-static-styles-assignment  --
-                TODO: Avoid setting styles directly via `element.style.*`. Use CSS classes for better theming and maintainability. Use the `setCssProps` function to change CSS properties*/
+        /* eslint-disable obsidianmd/no-static-styles-assignment --
+            the current total 4 style lines here are better for maintainability than a separate CSS file */
         commandEl.style.whiteSpace = "pre-wrap";
         commandEl.style.overflowWrap = "anywhere";
         commandEl.createEl("code", { text: command });
