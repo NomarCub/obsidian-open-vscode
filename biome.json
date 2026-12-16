@@ -10,9 +10,8 @@
     "indentWidth": 4,
     "lineWidth": 110
   },
-  "json": {
-    "formatter": { "indentWidth": 2 }
-  },
+  "json": { "formatter": { "indentWidth": 2 } },
+  "markdown": { "formatter": { "indentWidth": 2 } },
   "linter": {
     "rules": {
       "complexity": { "useLiteralKeys": "off" },
